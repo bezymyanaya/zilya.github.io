@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Резюме — Садыкова Инзиля</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6c8cff, #8b5cf6);
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background: white;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 38px;
+    }
+
+    .hero p {
+      margin: 8px 0;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      background: white;
+      color: #333;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #eef2ff;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 26px;
+      color: #334155;
+    }
+
+    .info-list p,
+    .card p,
+    .card li {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #c7d2fe;
+    }
+
+    details {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 17px;
+      color: #1e3a8a;
+    }
+
+    .slide-box {
+      margin-top: 15px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+    }
+
+    .slide-title {
+      background: #e0e7ff;
+      padding: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .slide-content {
+      max-height: 0;
+      overflow: hidden;
+      background: white;
+      transition: max-height 0.5s ease, padding 0.5s ease;
+      padding: 0 14px;
+    }
+
+    .slide-content.open {
+      max-height: 200px;
+      padding: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th, td {
+      border: 1px solid #dbe4f0;
+      padding: 12px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      background: #e2e8f0;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #6366f1;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .message {
+      font-size: 15px;
+      color: green;
+      min-height: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .header-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .photo {
+        margin: 0 auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <img src="https://www.shutterstock.com/shutterstock/photos/665895325/display_1500/stock-vector-female-emoticon-showing-thumb-up-665895325.jpg" alt="Фото Инзили" class="photo">
+      <div class="hero">
+        <h1>Садыкова Инзиля</h1>
+        <p><strong>Возраст:</strong> 23 года</p>
+        <p><strong>Город:</strong> Москва</p>
+        <p>
+          Я студентка, изучаю HTML, CSS и JavaScript. Интересуюсь веб-разработкой,
+          созданием красивых и удобных сайтов и хочу развиваться в frontend.
+        </p>
+        <div class="buttons">
+          <a href="#" class="btn">Скачать резюме</a>
+          <a href="#contacts" class="btn">Связаться со мной</a>
+          <button class="btn" id="bgBtn">Сменить фон</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card reveal">
+        <h2>Краткая информация</h2>
+        <div class="info-list">
+          <p><strong>Имя:</strong> Инзиля</p>
+          <p><strong>Фамилия:</strong> <span id="surname">Садыкова</span></p>
+          <p><strong>Возраст:</strong> 23 года</p>
+          <p><strong>Город:</strong> Москва</p>
+          <p><strong>Направление:</strong> студентка, изучение веб-разработки</p>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Навыки</h2>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">Адаптивная верстка</span>
+          <span class="skill">Работа с DOM</span>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Образование</h2>
+        <details open>
+          <summary>Университет / обучение</summary>
+          <p>Студентка. Изучаю основы HTML, CSS, JavaScript и создание веб-страниц.</p>
+        </details>
+        <details>
+          <summary>Дополнительные курсы</summary>
+          <p>Самостоятельное изучение GitHub Pages, интерактивных элементов и адаптивной верстки.</p>
+        </details>
+      </section>
+
+      <section class="card reveal">
+        <h2>Опыт и проекты</h2>
+        <div class="slide-box">
+          <div class="slide-title" id="slideBtn">Нажми, чтобы показать описание проекта</div>
+          <div class="slide-content" id="slideContent">
+            Я создала учебную страницу-резюме с использованием HTML, CSS и JavaScript,
+            добавила интерактивные кнопки, форму связи, плавную прокрутку и адаптивный дизайн.
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Таблица навыков</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Навык</th>
+              <th>Уровень</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTML</td>
+              <td>Средний</td>
+              <td>Умею создавать структуру страницы</td>
+            </tr>
+            <tr>
+              <td>CSS</td>
+              <td>Средний</td>
+              <td>Умею оформлять и адаптировать страницу</td>
+            </tr>
+            <tr>
+              <td>JavaScript</td>
+              <td>Начальный / средний</td>
+              <td>Работаю с событиями и DOM</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card reveal">
+        <h2>Изменить фамилию</h2>
+        <p>Введи новую фамилию, и текст на странице изменится.</p>
+        <input type="text" id="surnameInput" placeholder="Введите новую фамилию">
+        <button class="btn" id="changeSurnameBtn" style="margin-top:12px;">Изменить фамилию</button>
+      </section>
+    </div>
+
+    <section class="card reveal" id="contacts" style="margin-top: 20px;">
+      <h2>Форма обратной связи</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Ваше имя">
+        <input type="email" id="email" placeholder="Ваш email">
+        <textarea id="message" placeholder="Ваше сообщение"></textarea>
+        <button type="submit" class="btn">Отправить</button>
+        <div class="message" id="formMessage"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Садыкова Инзиля — учебная страница резюме
+  </footer>
+
+  <script>
+    const surname = document.getElementById("surname");
+    const surnameInput = document.getElementById("surnameInput");
+    const changeSurnameBtn = document.getElementById("changeSurnameBtn");
+    const bgBtn = document.getElementById("bgBtn");
+    const slideBtn = document.getElementById("slideBtn");
+    const slideContent = document.getElementById("slideContent");
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    changeSurnameBtn.addEventListener("click", function () {
+      if (surnameInput.value.trim() !== "") {
+        surname.textContent = surnameInput.value.trim();
+      } else {
+        alert("Введите новую фамилию");
+      }
+    });
+
+    bgBtn.addEventListener("click", function () {
+      const colors = ["#f5f7fb", "#fef3c7", "#dbeafe", "#dcfce7", "#fae8ff", "#ffe4e6"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.background = randomColor;
+    });
+
+    slideBtn.addEventListener("click", function () {
+      slideContent.classList.toggle("open");
+    });
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        formMessage.style.color = "red";
+        formMessage.textContent = "Пожалуйста, заполните все поля.";
+        return;
+      }
+
+      if (!email.includes("@")) {
+        formMessage.style.color = "red";
+        formMessage.textContent = "Введите корректный email.";
+        return;
+      }
+
+      formMessage.style.color = "green";
+      formMessage.textContent = "Сообщение успешно отправлено (учебный режим).";
+      contactForm.reset();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
